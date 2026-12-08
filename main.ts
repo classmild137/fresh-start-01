@@ -32,7 +32,11 @@ if (!ENTRY.trimEnd().endsWith(".")) {
   throw new Error("entry must be a single sentence ending with a period");
 }
 
-mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", ENTRY, "utf8");
-console.log(`wrote /output/entry.txt (${ENTRY.length} chars)`);
+// The harness may mount the output dir elsewhere (MAKEFUN_OUTPUT_DIR);
+// fall back to /output so the entry also runs standalone.
+const OUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+
+mkdirSync(OUT_DIR, { recursive: true });
+writeFileSync(`${OUT_DIR}/entry.txt`, ENTRY, "utf8");
+console.log(`wrote ${OUT_DIR}/entry.txt (${ENTRY.length} chars)`);
 console.log(ENTRY);
